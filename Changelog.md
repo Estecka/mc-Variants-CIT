@@ -438,3 +438,5 @@ Since v3.5:
 ### 5.8.1
 - Moved VCIT registries outside of static initialization.
 - Added some unit tests
+### 5.8.2
+- Updated for MC 26.4
