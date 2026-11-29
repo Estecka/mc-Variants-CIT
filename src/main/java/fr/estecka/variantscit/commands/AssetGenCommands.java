@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.repository.PackRepository;
@@ -77,7 +77,7 @@ extends CommandUtil
 /******************************************************************************/
 
 	static private CompletableFuture<Suggestions> AssetAutofill(final CommandContext<FabricClientCommandSource> context, final SuggestionsBuilder builder){
-		SharedSuggestionProvider.suggestResource(GeneratedResourcePack.INSTANCE.GetAll().keySet(), builder);
+		SuggestionContext.suggestResource(GeneratedResourcePack.INSTANCE.GetAll().keySet(), builder);
 		return builder.buildFuture();
 	}
 

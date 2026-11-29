@@ -19,7 +19,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
@@ -61,7 +61,7 @@ extends CommandUtil
 			;
 
 		var print = literal("print-all")
-			.then(argument(ITEM_ARG, item(registryAccess))
+			.then(argument(ITEM_ARG, item())
 				.suggests(ModuleTreeCommands::ItemAutofill)
 				.executes(ModuleTreeCommands::PrintTree)
 			);
@@ -90,7 +90,7 @@ extends CommandUtil
 			.toList()
 			;
 
-		return SharedSuggestionProvider.suggestResource(ids, builder);
+		return SuggestionContext.suggestResource(ids, builder);
 	}
 
 /******************************************************************************/

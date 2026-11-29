@@ -3,10 +3,9 @@
 Initial Release
 
 ## 1.21.2
-### No workaround:
 - A `BakedModelManager` was moved from `ItemModels` to `ItemRenderer`
 - (FAPI) `onInitializeModelLoader` renamed to `initalize`
-### Possible workaround:
+### Possibly backward compatible:
 - `JsonUnbakedModel::deserialize(String)` was removed. The `(Reader)` overload sill exists.
 - (Yarn?) `ModelLoader` moved to `ModelBaker`, multiple internals renammed.
 
@@ -23,10 +22,9 @@ Initial Release
 - `EquippableComponent` takes new fields.
 
 ## 1.21.9
-### No workaround:
 - The signature of `BakedModelManager::reload` has changed. The `ResourceManager` passed as argument is now wrapped into another data type.
 - `PackResourceMetadata::new` takes a different set of parameters for the range.
-### Possible workaround:
+### Backward compatible:
 - `NbtComponent::getNbt` was removed. use `copyNbt`, or create an accessor.
 
 ## 1.21.11
@@ -42,3 +40,8 @@ Initial Release
 - `TrimSpriteKey` renamed to `TrimTextureKey`
 - `ResourcesSupplier::openPrimary` renamed to `ResourcesSupplier::openMetadata`
 - `ResourcesSupplier::openFull` renamed to `ResourcesSupplier::openResource`
+
+## 26.4
+- `SharedSuggestionProvider` was renamed to `SuggestionContext`.
+- `ItemArgument` no longer requires a `CommandBuildContext` to construct.
+- `EquipmentLayerRenderer::renderLayers` now returns an int.

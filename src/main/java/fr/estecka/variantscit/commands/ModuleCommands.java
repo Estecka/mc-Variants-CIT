@@ -19,7 +19,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
@@ -133,24 +133,24 @@ extends CommandUtil
 		EModuleHook hook = getModuleHook(context, HOOK_ARG);
 		Stream<Identifier> modules = VariantsCitMod.GetModules().GetAvailableModules(hook);
 
-		SharedSuggestionProvider.suggestResource(modules, builder);
+		SuggestionContext.suggestResource(modules, builder);
 
 		return builder.buildFuture();
 	}
 
 	static private CompletableFuture<Suggestions> VariantIdAutofill(final CommandContext<FabricClientCommandSource> context, final SuggestionsBuilder builder){
 		GetLibrary(context).ifSuccess( (library) -> {
-			SharedSuggestionProvider.suggestResource(
+			SuggestionContext.suggestResource(
 				library.variantModels().keySet(),
 				builder
 			);
 		});
 		GetMeta(context).ifSuccess( (meta) -> {
-			SharedSuggestionProvider.suggestResource(
+			SuggestionContext.suggestResource(
 				meta.libraryDefinition().hardcodedList().keySet(),
 				builder
 			);
-			SharedSuggestionProvider.suggestResource(
+			SuggestionContext.suggestResource(
 				meta.parameters().GetIntrinsicModels().stream().map(VariantUtil::IntrinsicVariantId),
 				builder
 			);
@@ -160,17 +160,17 @@ extends CommandUtil
 
 	static private CompletableFuture<Suggestions> ModelIdAutofill(final CommandContext<FabricClientCommandSource> context, final SuggestionsBuilder builder){
 		GetLibrary(context).ifSuccess( (library) -> {
-			SharedSuggestionProvider.suggestResource(
+			SuggestionContext.suggestResource(
 				library.variantModels().values(),
 				builder
 			);
 		});
 		GetMeta(context).ifSuccess( (meta) -> {
-			SharedSuggestionProvider.suggestResource(
+			SuggestionContext.suggestResource(
 				meta.libraryDefinition().hardcodedList().values(),
 				builder
 			);
-			SharedSuggestionProvider.suggestResource(
+			SuggestionContext.suggestResource(
 				meta.parameters().GetIntrinsicModels(),
 				builder
 			);
