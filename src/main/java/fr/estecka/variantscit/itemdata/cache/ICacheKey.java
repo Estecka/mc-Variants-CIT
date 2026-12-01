@@ -2,7 +2,6 @@ package fr.estecka.variantscit.itemdata.cache;
 
 import java.util.Objects;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
-import fr.estecka.variantscit.modules.cache.ECachePolicy;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -33,11 +32,9 @@ public interface ICacheKey
 		return Objects.hashCode(this.GetReference(stack));
 	}
 
-	// TODO: Where does this go ?
 	static public interface Cacheable
 	{
 		CacheKeySet GetCacheKeys();
-		ECachePolicy GetCachePolicy();
 	}
 
 	@FunctionalInterface

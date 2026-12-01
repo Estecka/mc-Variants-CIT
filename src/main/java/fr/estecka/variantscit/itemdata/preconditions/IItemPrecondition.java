@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.util.CodecUtil;
 import fr.estecka.variantscit.VCitRegistries;
-import fr.estecka.variantscit.modules.cache.ECachePolicy;
 import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import net.minecraft.world.item.ItemStack;
 
@@ -20,9 +19,4 @@ extends ICacheKey.Cacheable
 	);
 
 	boolean Matches(ItemStack stack);
-
-	@Override
-	default ECachePolicy GetCachePolicy() {
-		return ECachePolicy.ALWAYS;
-	}
 }
