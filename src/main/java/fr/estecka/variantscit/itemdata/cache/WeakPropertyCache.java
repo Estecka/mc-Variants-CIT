@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 
-// TODO: Refactor CacheModule to use this.
 public class WeakPropertyCache<T>
 {
 	private final ICacheKey[] properties;
