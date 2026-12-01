@@ -4,8 +4,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.VCitRegistries;
 import fr.estecka.variantscit.VariantsCitMod;
+import fr.estecka.variantscit.itemdata.cache.WeakPropertyCache;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.extractors.IDataExtractor;
+import fr.estecka.variantscit.modules.cache.CacheKeySet;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
@@ -18,7 +20,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public abstract class AComponentDataItemstateProperty
+
+public abstract class AComponentDataItemstateProperty<T>
 {
 	static public final Identifier ID = VariantsCitMod.Identifier("item_property");
 	static protected final MapCodec<IDataExtractor> SUPER_MAPCODEC = VCitRegistries.ITEM_PROPERTIES.mapCodec.fieldOf(ID.toString());
@@ -29,21 +32,24 @@ public abstract class AComponentDataItemstateProperty
 		RangeSelectItemModelProperties.ID_MAPPER.put(ID, RangeProperty.MAPCODEC);
 	}
 
+/******************************************************************************/
+
 	protected final IDataExtractor property;
+	protected final WeakPropertyCache<T> cache;
 
 	public AComponentDataItemstateProperty(IDataExtractor itemProperty){
 		this.property = itemProperty;
+		this.cache = new WeakPropertyCache<>(
+			CacheKeySet.Of(property.GetCacheKey()),
+			stack -> this.ConvertData(property.Extract(stack))
+		);
 	}
 
 	public IDataExtractor property(){
 		return this.property;
 	}
 
-	public IDataContainer GetData(ItemStack stack){
-		// TODO: Memoize
-		return property.Extract(stack);
-	}
-	
+	public abstract T ConvertData(IDataContainer data);
 
 
 /******************************************************************************/
@@ -51,7 +57,7 @@ public abstract class AComponentDataItemstateProperty
 /******************************************************************************/
 
 	static public class ConditionProperty
-	extends AComponentDataItemstateProperty
+	extends AComponentDataItemstateProperty<Boolean>
 	implements ConditionalItemModelProperty
 	{
 		static public final MapCodec<ConditionProperty> MAPCODEC = SUPER_MAPCODEC
@@ -61,8 +67,13 @@ public abstract class AComponentDataItemstateProperty
 		public ConditionProperty(IDataExtractor property){super(property);}
 
 		@Override
+		public Boolean ConvertData(IDataContainer data) {
+			return data != null;
+		}
+
+		@Override
 		public boolean get(ItemStack stack, ClientLevel world, LivingEntity entity, int seed, ItemDisplayContext ctx) {
-			return GetData(stack) != null;
+			return cache.GetOrCompute(stack);
 		}
 
 		@Override
@@ -71,28 +82,35 @@ public abstract class AComponentDataItemstateProperty
 		}
 	}
 
+
 	static public class RangeProperty
-	extends AComponentDataItemstateProperty
+	extends AComponentDataItemstateProperty<Float>
 	implements RangeSelectItemModelProperty
 	{
 		static public final MapCodec<RangeProperty> MAPCODEC = SUPER_MAPCODEC.xmap(RangeProperty::new, RangeProperty::property);
 		public RangeProperty(IDataExtractor property){super(property);}
 
 		@Override
-		public float get(ItemStack stack, ClientLevel world, LivingEntity entity, int seed) {
-			IDataContainer data = GetData(stack);
+		public Float ConvertData(IDataContainer data) {
 			Number num = (data==null) ? null : data.asNumber();
 			return (num==null) ? 0f : num.floatValue();
 		}
+
+		@Override
+		public float get(ItemStack stack, ClientLevel world, LivingEntity entity, int seed) {
+			return cache.GetOrCompute(stack);
+		}
+
 		@Override
 		public MapCodec<? extends RangeSelectItemModelProperty> type() {
 			return MAPCODEC;
 		}
 	}
 
+
 	// TODO: Make similar to `component` select property
 	static public class SelectProperty
-	extends AComponentDataItemstateProperty
+	extends AComponentDataItemstateProperty<String>
 	implements SelectItemModelProperty<String>
 	{
 		static public final MapCodec<SelectProperty> MAPCODEC = SUPER_MAPCODEC.xmap(SelectProperty::new, SelectProperty::property);
@@ -101,8 +119,13 @@ public abstract class AComponentDataItemstateProperty
 		static public final Type<SelectProperty, String> TYPE = Type.create(MAPCODEC, Codec.STRING);
 
 		@Override
+		public String ConvertData(IDataContainer data) {
+			return IDataContainer.NullableAsString(data);
+		}
+
+		@Override
 		public String get(ItemStack stack, ClientLevel world, LivingEntity entity, int seed, ItemDisplayContext ctx) {
-			return IDataContainer.NullableAsString(GetData(stack));
+			return cache.GetOrCompute(stack);
 		}
 
 		@Override

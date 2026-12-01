@@ -2,6 +2,7 @@ package fr.estecka.variantscit.itemdata.itemstateproperties;
 
 import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.VariantsCitMod;
+import fr.estecka.variantscit.itemdata.cache.WeakPropertyCache;
 import fr.estecka.variantscit.itemdata.preconditions.IItemPrecondition;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
@@ -12,7 +13,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 
-public record PreconditionItemstateProperty(IItemPrecondition precondition)
+public class PreconditionItemstateProperty
 implements ConditionalItemModelProperty
 {
 	static public final Identifier ID = VariantsCitMod.Identifier("precondition");
@@ -25,10 +26,21 @@ implements ConditionalItemModelProperty
 		ConditionalItemModelProperties.ID_MAPPER.put(ID, MAPCODEC);
 	}
 
-	// TODO: Memoize
+/******************************************************************************/
+
+	private final IItemPrecondition precondition;
+	private final WeakPropertyCache<Boolean> cache;
+
+	public PreconditionItemstateProperty(IItemPrecondition precondition){
+		this.precondition = precondition;
+		this.cache = new WeakPropertyCache<>(this.precondition.GetCacheKeys(), this.precondition::Matches);
+	}
+
+	public IItemPrecondition precondition(){ return this.precondition; }
+
 	@Override
 	public boolean get(ItemStack stack, ClientLevel world, LivingEntity entity, int seed, ItemDisplayContext ctx) {
-		return precondition.Matches(stack);
+		return cache.GetOrCompute(stack);
 	}
 
 	@Override
