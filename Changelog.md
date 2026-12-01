@@ -440,3 +440,8 @@ Since v3.5:
 - Added some unit tests
 ### 5.8.2
 - Updated for MC 26.4
+## 5.9-indec
+- Added item state properties: `item_property`, `precondition`
+
+## TODO
+- Parse number transform
