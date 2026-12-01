@@ -1,4 +1,4 @@
-package fr.estecka.variantscit.itemdata;
+package fr.estecka.variantscit.itemdata.itemstateproperties;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -18,7 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public abstract class VcitItemModelProperty
+public abstract class AComponentDataItemstateProperty
 {
 	static public final Identifier ID = VariantsCitMod.Identifier("item_property");
 	static protected final MapCodec<IDataExtractor> SUPER_MAPCODEC = VCitRegistries.ITEM_PROPERTIES.mapCodec.fieldOf(ID.toString());
@@ -31,7 +31,7 @@ public abstract class VcitItemModelProperty
 
 	protected final IDataExtractor property;
 
-	public VcitItemModelProperty(IDataExtractor itemProperty){
+	public AComponentDataItemstateProperty(IDataExtractor itemProperty){
 		this.property = itemProperty;
 	}
 
@@ -51,7 +51,7 @@ public abstract class VcitItemModelProperty
 /******************************************************************************/
 
 	static public class ConditionProperty
-	extends VcitItemModelProperty
+	extends AComponentDataItemstateProperty
 	implements ConditionalItemModelProperty
 	{
 		static public final MapCodec<ConditionProperty> MAPCODEC = SUPER_MAPCODEC
@@ -72,7 +72,7 @@ public abstract class VcitItemModelProperty
 	}
 
 	static public class RangeProperty
-	extends VcitItemModelProperty
+	extends AComponentDataItemstateProperty
 	implements RangeSelectItemModelProperty
 	{
 		static public final MapCodec<RangeProperty> MAPCODEC = SUPER_MAPCODEC.xmap(RangeProperty::new, RangeProperty::property);
@@ -92,7 +92,7 @@ public abstract class VcitItemModelProperty
 
 	// TODO: Make similar to `component` select property
 	static public class SelectProperty
-	extends VcitItemModelProperty
+	extends AComponentDataItemstateProperty
 	implements SelectItemModelProperty<String>
 	{
 		static public final MapCodec<SelectProperty> MAPCODEC = SUPER_MAPCODEC.xmap(SelectProperty::new, SelectProperty::property);
