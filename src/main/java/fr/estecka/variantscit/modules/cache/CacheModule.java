@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.function.Function;
 import fr.estecka.variantscit.commands.CommandLogger;
 import fr.estecka.variantscit.commands.WalktroughLogger;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import fr.estecka.variantscit.modules.IBakedModule;
 import fr.estecka.variantscit.modules.IModuleWrapper;
 import fr.estecka.variantscit.modules.ModuleList;

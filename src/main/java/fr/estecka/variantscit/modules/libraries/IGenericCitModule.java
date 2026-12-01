@@ -2,7 +2,7 @@ package fr.estecka.variantscit.modules.libraries;
 
 import org.jetbrains.annotations.Nullable;
 import fr.estecka.variantscit.commands.CommandLogger;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 

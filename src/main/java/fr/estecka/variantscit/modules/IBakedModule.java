@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import fr.estecka.variantscit.VariantsCitMod;
 import fr.estecka.variantscit.commands.CommandLogger;
 import fr.estecka.variantscit.commands.WalktroughLogger;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 
 public interface IBakedModule
 extends ICacheKey.Cacheable

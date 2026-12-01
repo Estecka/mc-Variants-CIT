@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.util.CodecUtil;
 import fr.estecka.variantscit.VCitRegistries;
 import fr.estecka.variantscit.modules.cache.ECachePolicy;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import net.minecraft.world.item.ItemStack;
 
 

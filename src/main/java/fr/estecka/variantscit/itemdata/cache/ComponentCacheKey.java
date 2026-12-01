@@ -1,4 +1,4 @@
-package fr.estecka.variantscit.modules.cache;
+package fr.estecka.variantscit.itemdata.cache;
 
 import java.util.Collection;
 import java.util.stream.Stream;

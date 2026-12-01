@@ -10,7 +10,7 @@ import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.containers.RawDataContainer;
 import fr.estecka.variantscit.itemdata.transforms.IDataTransform;
 import fr.estecka.variantscit.itemdata.transforms.SuccessiveTransform;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 
 public record TransformableExtractor<T extends IDataExtractor>(T inner, IDataTransform transform, Optional<RawDataContainer<Tag>> fallback)
 implements IDataExtractor
