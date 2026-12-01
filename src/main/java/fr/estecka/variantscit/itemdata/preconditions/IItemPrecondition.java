@@ -15,7 +15,7 @@ extends ICacheKey.Cacheable
 
 	static public final Codec<IItemPrecondition> CODEC = CodecUtil.WithAlternative(
 		CANONICAL_MAPCODEC.codec(),
-		ConditionList.MATCHALL_CODEC
+		Codec.lazyInitialized(()->ConditionList.MATCHALL_CODEC)
 	);
 
 	boolean Matches(ItemStack stack);
