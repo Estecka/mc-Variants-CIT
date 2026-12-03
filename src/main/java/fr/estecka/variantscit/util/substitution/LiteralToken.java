@@ -1,6 +1,7 @@
 package fr.estecka.variantscit.util.substitution;
 
 import java.util.Map;
+import fr.estecka.variantscit.util.Parsed;
 
 record LiteralToken(String literal)
 implements ISubstToken
@@ -15,7 +16,7 @@ implements ISubstToken
 		return literal;
 	}
 
-	static public ParsedToken<LiteralToken> ParseNext(String input)
+	static public Parsed<LiteralToken> ParseNext(String input)
 	throws IllegalArgumentException
 	{
 		int end = input.indexOf("$");
@@ -26,7 +27,7 @@ implements ISubstToken
 
 		// // TODO: was relevant to component_format, but can't be used in templates.
 		// if (Identifier.tryParse(literal) != null)
-			return new ParsedToken<>( new LiteralToken(literal), input.substring(end) );
+			return new Parsed<>( new LiteralToken(literal), input.substring(end) );
 		// else {
 		// 	throw new IllegalArgumentException("Invalid character in path: "+literal);
 		// }

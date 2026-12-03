@@ -3,6 +3,7 @@ package fr.estecka.variantscit.itemdata.nbtpath;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.DataResult;
+import fr.estecka.variantscit.util.Parsed;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
@@ -40,7 +41,7 @@ implements Token
 		return ".'"+strictKey+"'";
 	}
 
-	static public DataResult<Parsed> ParseNext(String input){
+	static public DataResult<Parsed<Token>> ParseNext(String input){
 		if (input.length() < 2 || input.charAt(0) != '.')
 			return null;
 
@@ -85,7 +86,7 @@ implements Token
 		if (isEscaping)
 			return DataResult.error(()->"Escape character at the end of input -> "+input);
 
-		return DataResult.success(new Parsed(
+		return DataResult.success(new Parsed<>(
 			new MapKeyToken(result),
 			input.substring(end)
 		));

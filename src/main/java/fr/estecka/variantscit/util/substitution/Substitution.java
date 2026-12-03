@@ -9,6 +9,7 @@ import net.minecraft.util.ExtraCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import fr.estecka.variantscit.VariantsCitMod;
+import fr.estecka.variantscit.util.Parsed;
 
 
 public class Substitution
@@ -67,7 +68,7 @@ public class Substitution
 
 		String remainder = input;
 		while (!remainder.isEmpty()) {
-			ParsedToken<?> parsed;
+			Parsed<? extends ISubstToken> parsed;
 			try {
 				if (!remainder.startsWith("$"))
 					parsed = LiteralToken.ParseNext(remainder);
@@ -77,7 +78,7 @@ public class Substitution
 				return DataResult.error(e::getMessage);
 			}
 
-			result.add(parsed.token());
+			result.add(parsed.result());
 			remainder = parsed.remainder();
 		}
 

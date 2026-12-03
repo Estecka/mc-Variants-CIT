@@ -3,6 +3,7 @@ package fr.estecka.variantscit.util.substitution;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import fr.estecka.variantscit.util.Parsed;
 
 record VariableToken(String varname, String fallback, boolean allowEmpty)
 implements ISubstToken
@@ -28,7 +29,7 @@ implements ISubstToken
 		return "${"+r+"}";
 	}
 
-	static public ParsedToken<VariableToken> ParseNext(String input)
+	static public Parsed<VariableToken> ParseNext(String input)
 	throws IllegalArgumentException
 	{
 		Matcher matcher = VARIABLE_PARSER.matcher(input);
@@ -46,7 +47,7 @@ implements ISubstToken
 		if (!Substitution.IsVarnameValid(varname))
 			throw new IllegalArgumentException("Invalid variable name: \""+varname+"\"");
 
-		return new ParsedToken<VariableToken>(
+		return new Parsed<>(
 			new VariableToken(varname, fallback, allowEmpty),
 			remainder
 		);

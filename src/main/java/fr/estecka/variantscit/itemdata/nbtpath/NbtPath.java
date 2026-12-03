@@ -11,6 +11,7 @@ import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.containers.RawDataContainer;
 import fr.estecka.variantscit.itemdata.transforms.IDataTransform;
+import fr.estecka.variantscit.util.Parsed;
 
 
 public final class NbtPath
@@ -73,7 +74,7 @@ implements IDataTransform
 	 */
 	static public DataResult<NbtPath> Parse(final String input){
 		@SuppressWarnings("unchecked")
-		final Function<String,DataResult<Parsed>>[] parsers = new Function[3];
+		final Function<String,DataResult<Parsed<Token>>>[] parsers = new Function[3];
 		parsers[0] = MapKeyToken::ParseNext;
 		parsers[1] = ArrayIndexToken::ParseNext;
 		parsers[2] = MapIndexToken::ParseNext;
@@ -82,7 +83,7 @@ implements IDataTransform
 		String remainder = input;
 
 		while (!remainder.isEmpty()){
-			DataResult<Parsed> result = null;
+			DataResult<Parsed<Token>> result = null;
 			for (int i=0; i<parsers.length && result == null; ++i)
 				result = parsers[i].apply(remainder);
 
@@ -97,8 +98,8 @@ implements IDataTransform
 				             ;
 			}
 			else {
-				Parsed parsed = result.getOrThrow();
-				tokens.add(parsed.token());
+				Parsed<Token> parsed = result.getOrThrow();
+				tokens.add(parsed.result());
 				remainder = parsed.remainder();
 			}
 		}
