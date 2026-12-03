@@ -1,4 +1,4 @@
-package fr.estecka.variantscit;
+package fr.estecka.variantscit.util.substitution;
 
 import java.util.Map;
 import org.apache.logging.log4j.core.lookup.StrSubstitutor;
@@ -18,21 +18,35 @@ public class SubstitutionTest
 		Assertions.assertEquals(expected, result);
 	}
 
+	private void TestVcitFormat(String format, String expected){
+		Substitution subst = Substitution.Parse(format).getOrThrow();
+		String result = subst.Substitute(variables);
+		Assertions.assertEquals(expected, result);
+	}
+
 	/**
 	 * Not using apache's substitution because of those unexpected behaviours
 	 */
 	// @Test
-	public void TestApache(){
+	public void TestApacheSubst(){
 		TestApacheFormat("-${foo}-", "-FOO-");
 		TestApacheFormat("-${bar}-", "-BAR-");
-
-		TestApacheFormat("-${null}-", "--");
-		TestApacheFormat("-${null:-fallback}-", "-fallback-");
-		TestApacheFormat("-${null-fallback}-", "-fallback-"); // fail
-
 		TestApacheFormat("-${empty}-", "--");
-		TestApacheFormat("-${empty-fallback}-", "--"); // fail
+		TestApacheFormat("-${null}-", "--"); // fail
+
+		TestApacheFormat("-${null:-fallback}-", "-fallback-");
 		TestApacheFormat("-${empty:-fallback}-", "-fallback-"); //fail
 
+		TestApacheFormat("-${null-fallback}-", "-fallback-"); // fail
+		TestApacheFormat("-${empty-fallback}-", "--"); // fail
+
+	}
+
+	@Test
+	public void TestVcitSubst(){
+		TestVcitFormat("-${foo}-", "-FOO-");
+		TestVcitFormat("-${bar}-", "-BAR-");
+		TestVcitFormat("-${empty}-", "--");
+		TestVcitFormat("-${nil}-", "--");
 	}
 }
