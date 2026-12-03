@@ -1,36 +1,54 @@
 package fr.estecka.variantscit.util.substitution;
 
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-record VariableToken(String varname)
+record VariableToken(String varname, String fallback, boolean allowEmpty)
 implements ISubstToken
 {
+	static private final Pattern VARIABLE_PARSER = Pattern.compile("(?s-m)^\\$\\{(?<varname>[a-zA-Z0-9_]+)((?<mod>:?-)(?<fallback>[^\\$]*?))?}(?<remainder>.*)$");
+
 	@Override
 	public String Substitute(Map<String,String> variables){
-		return variables.getOrDefault(varname, "");
+		String value = variables.get(varname);
+		if (value == null || (value.isEmpty() && !allowEmpty))
+			value = fallback;
+		return value;
 	}
 
 	@Override
 	public String toString(){
-		return "${"+varname+"}";
+		String r = varname;
+		if (!fallback.isEmpty()){
+			if (!allowEmpty)
+				r += ':';
+			r += '-' + fallback;
+		}
+		return "${"+r+"}";
 	}
 
 	static public ParsedToken<VariableToken> ParseNext(String input)
 	throws IllegalArgumentException
 	{
-		int end;
-		String name;
+		Matcher matcher = VARIABLE_PARSER.matcher(input);
+		if (!matcher.matches())
+			throw new IllegalArgumentException("Invalid variable format near: \""+input+"\"");
 
-		if (input.startsWith("${")
-		&& (end = input.indexOf("}")) > 2
-		&& Substitution.IsVarnameValid( name = input.substring(2, end) )
-		){
-			return new ParsedToken<>(
-				new VariableToken(name),
-				input.substring(end+1)
-			);
-		}
-		else
-			throw new IllegalArgumentException("Invalid variable format");
+		String varname = matcher.group("varname");
+		String modifier = matcher.group("mod");
+		String fallback = matcher.group("fallback");
+		String remainder = matcher.group("remainder");
+
+		boolean allowEmpty = modifier!=null && !modifier.startsWith(":");
+		if (fallback == null)
+			fallback = "";
+		if (!Substitution.IsVarnameValid(varname))
+			throw new IllegalArgumentException("Invalid variable name: \""+varname+"\"");
+
+		return new ParsedToken<VariableToken>(
+			new VariableToken(varname, fallback, allowEmpty),
+			remainder
+		);
 	}
 }

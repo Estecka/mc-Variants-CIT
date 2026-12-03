@@ -24,6 +24,23 @@ public class SubstitutionTest
 		Assertions.assertEquals(expected, result);
 	}
 
+	private void TestToString(String format){
+		Substitution subst = Substitution.Parse(format).getOrThrow();
+		String result = subst.toString();
+		Assertions.assertEquals(format, result);
+	}
+
+	private void MustFail(String format){
+		try {
+			Substitution.Parse(format).getOrThrow();
+		}
+		catch(IllegalStateException e){
+			return;
+		}
+
+		Assertions.fail();
+	}
+
 	/**
 	 * Not using apache's substitution because of those unexpected behaviours
 	 */
@@ -47,6 +64,31 @@ public class SubstitutionTest
 		TestVcitFormat("-${foo}-", "-FOO-");
 		TestVcitFormat("-${bar}-", "-BAR-");
 		TestVcitFormat("-${empty}-", "--");
-		TestVcitFormat("-${nil}-", "--");
+		TestVcitFormat("-${null}-", "--");
+
+		TestVcitFormat("-${null:-fallback}-", "-fallback-");
+		TestVcitFormat("-${empty:-fallback}-", "-fallback-");
+
+		TestVcitFormat("-${null-fallback}-", "-fallback-");
+		TestVcitFormat("-${empty-fallback}-", "--");
+
+		TestVcitFormat("-${null:-}-", "--");
+		TestVcitFormat("-${null:-}}-", "-}-");
+		TestVcitFormat("-${null:-}o}-", "-o}-");
+		MustFail("-${null:-$}-");
+		MustFail("-${null:-${bar}}-");
+
+		TestVcitFormat("${foo}${bar}", "FOOBAR");
+		TestVcitFormat("${foo}\n${bar}", "FOO\nBAR");
+		TestVcitFormat("${foo}\n\r${bar}", "FOO\n\rBAR");
+	}
+
+	@Test
+	public void TestSubstToString(){
+		TestToString("aaaa");
+		TestToString("-${foo}-");
+		TestToString("-${foo}-${bar}-${joe}-");
+		TestToString("-${foo:-fall}-");
+		TestToString("-${foo-fall}-");
 	}
 }
