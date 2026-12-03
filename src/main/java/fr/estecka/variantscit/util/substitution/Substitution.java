@@ -1,4 +1,4 @@
-package fr.estecka.variantscit.format;
+package fr.estecka.variantscit.util.substitution;
 
 import java.util.ArrayList;
 import java.util.List;
