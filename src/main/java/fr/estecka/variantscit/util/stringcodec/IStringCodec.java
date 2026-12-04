@@ -17,6 +17,11 @@ public interface IStringCodec<T>
 		);
 	}
 
+
+/******************************************************************************/
+/* # Modifiers                                                                */
+/******************************************************************************/
+
 	default public <U> IStringCodec<U> FlatMap(Function<T,DataResult<U>> mapper){
 		return serial -> {
 			return this.Consume(serial).flatMap(parsed -> {
@@ -36,7 +41,7 @@ public interface IStringCodec<T>
 	default public <U> IStringCodec<G2<T,U>> Then(IStringCodec<U> nextCodec){
 		return serial -> {
 			return this.Consume(serial).flatMap(parsedA -> {
-				return nextCodec.Consume(parsedA.remainder()).map((Parsed<U> parsedB)->{
+				return nextCodec.Consume(parsedA.remainder()).map(parsedB->{
 					return new Parsed<G2<T,U>>(new G2<>(parsedA.result(), parsedB.result()), parsedB.remainder());
 				});
 			});
@@ -46,6 +51,21 @@ public interface IStringCodec<T>
 	default public <U,V> IStringCodec<V> Then(IStringCodec<U> nextCodec, G2.Merger<T,U,V> merger){
 		return this.Then(nextCodec).Map(group->merger.apply(group.a(), group.b()));
 	}
+
+	default public IStringCodec<T> ThenDiscard(IStringCodec<?> nextCodec){
+		return serial -> {
+			return this.Consume(serial).flatMap(parsedA -> {
+				return nextCodec.Consume(parsedA.remainder()).map(parsedB->{
+					return new Parsed<T>(parsedA.result(), parsedB.remainder());
+				});
+			});
+		};
+	}
+
+
+/******************************************************************************/
+/* # Grouping                                                                 */
+/******************************************************************************/
 
 	static public <O,A,B> IStringCodec<O> Group(
 		G2.Merger<A,B,O> merger,
