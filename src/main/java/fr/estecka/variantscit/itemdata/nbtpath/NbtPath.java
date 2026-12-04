@@ -11,7 +11,7 @@ import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.containers.RawDataContainer;
 import fr.estecka.variantscit.itemdata.transforms.IDataTransform;
-import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Parsed;
 
 
 public final class NbtPath

@@ -9,7 +9,7 @@ import net.minecraft.util.ExtraCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import fr.estecka.variantscit.VariantsCitMod;
-import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Parsed;
 
 
 public class Substitution

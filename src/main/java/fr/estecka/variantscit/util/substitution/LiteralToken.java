@@ -1,7 +1,7 @@
 package fr.estecka.variantscit.util.substitution;
 
 import java.util.Map;
-import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Parsed;
 
 record LiteralToken(String literal)
 implements ISubstToken

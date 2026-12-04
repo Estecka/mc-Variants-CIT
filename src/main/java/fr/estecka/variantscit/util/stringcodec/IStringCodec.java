@@ -2,11 +2,7 @@ package fr.estecka.variantscit.util.stringcodec;
 
 import java.util.function.Function;
 import com.mojang.serialization.DataResult;
-import fr.estecka.variantscit.util.Parsed;
-import fr.estecka.variantscit.util.stringcodec.Groups.G2;
-import fr.estecka.variantscit.util.stringcodec.Groups.G3;
-import fr.estecka.variantscit.util.stringcodec.Groups.G4;
-import fr.estecka.variantscit.util.stringcodec.Groups.G5;
+import fr.estecka.variantscit.util.stringcodec.Groups.*;
 
 @FunctionalInterface
 public interface IStringCodec<T>

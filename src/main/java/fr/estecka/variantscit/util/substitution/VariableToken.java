@@ -3,7 +3,7 @@ package fr.estecka.variantscit.util.substitution;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Parsed;
 
 record VariableToken(String varname, String fallback, boolean allowEmpty)
 implements ISubstToken

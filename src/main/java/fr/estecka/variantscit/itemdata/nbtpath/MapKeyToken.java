@@ -3,7 +3,7 @@ package fr.estecka.variantscit.itemdata.nbtpath;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.DataResult;
-import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Parsed;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;

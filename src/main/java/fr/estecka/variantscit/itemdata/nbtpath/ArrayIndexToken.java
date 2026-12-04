@@ -1,7 +1,7 @@
 package fr.estecka.variantscit.itemdata.nbtpath;
 
 import com.mojang.serialization.DataResult;
-import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Parsed;
 import net.minecraft.nbt.CollectionTag;
 import net.minecraft.nbt.Tag;
 
