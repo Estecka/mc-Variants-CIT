@@ -17,6 +17,14 @@ public interface IStringCodec<T>
 		);
 	}
 
+	default public <U> IStringCodec<U> FlatMap(Function<T,DataResult<U>> mapper){
+		return serial -> {
+			return this.Consume(serial).flatMap(parsed -> {
+				return mapper.apply(parsed.result()).map(r->new Parsed<>(r, parsed.remainder()));
+			});
+		};
+	}
+
 	default public <U> IStringCodec<U> Map(Function<T,U> mapper){
 		return serial -> {
 			return this.Consume(serial).map(parsed -> {
