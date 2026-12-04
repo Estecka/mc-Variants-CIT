@@ -1,0 +1,96 @@
+package fr.estecka.variantscit.util.stringcodec;
+
+import java.util.function.Function;
+import com.mojang.serialization.DataResult;
+import fr.estecka.variantscit.util.Parsed;
+import fr.estecka.variantscit.util.stringcodec.Groups.G2;
+import fr.estecka.variantscit.util.stringcodec.Groups.G3;
+import fr.estecka.variantscit.util.stringcodec.Groups.G4;
+import fr.estecka.variantscit.util.stringcodec.Groups.G5;
+
+@FunctionalInterface
+public interface IStringCodec<T>
+{
+	DataResult<Parsed<T>> Consume(String serial);
+
+	default public DataResult<T> Parse(String serial){
+		return this.Consume(serial).flatMap(parsed->
+			parsed.remainder().isEmpty() ?
+				DataResult.success(parsed.result()) :
+				DataResult.error(()->"Leftover characters", parsed.result())
+		);
+	}
+
+	default public <U> IStringCodec<U> Map(Function<T,U> mapper){
+		return serial -> {
+			return this.Consume(serial).map(parsed -> {
+				return new Parsed<>(mapper.apply(parsed.result()), parsed.remainder());
+			});
+		};
+	}
+
+	default public <U> IStringCodec<G2<T,U>> Then(IStringCodec<U> nextCodec){
+		return serial -> {
+			return this.Consume(serial).flatMap(parsedA -> {
+				return nextCodec.Consume(parsedA.remainder()).map((Parsed<U> parsedB)->{
+					return new Parsed<G2<T,U>>(new G2<>(parsedA.result(), parsedB.result()), parsedB.remainder());
+				});
+			});
+		};
+	}
+
+	default public <U,V> IStringCodec<V> Then(IStringCodec<U> nextCodec, G2.Merger<T,U,V> merger){
+		return this.Then(nextCodec).Map(group->merger.apply(group.a(), group.b()));
+	}
+
+	static public <O,A,B> IStringCodec<O> Group(
+		G2.Merger<A,B,O> merger,
+		IStringCodec<A> a,
+		IStringCodec<B> b
+	){
+		return a.Then(b, merger);
+	}
+
+	static public <O,A,B,C> IStringCodec<O> Group(
+		G3.Merger<A,B,C,O> merger,
+		IStringCodec<A> a,
+		IStringCodec<B> b,
+		IStringCodec<C> c
+	){
+		return a.Then(b, G2::new)
+			.<C,G3<A,B,C>>Then(c, G2::Append)
+			.Map(g->g.Merge(merger))
+			;
+	}
+
+	static public <O,A,B,C,D> IStringCodec<O> Group(
+		G4.Merger<A,B,C,D,O> merger,
+		IStringCodec<A> a,
+		IStringCodec<B> b,
+		IStringCodec<C> c,
+		IStringCodec<D> d
+	){
+		return a.Then(b, G2::new)
+			.<C,G3<A,B,C>>Then(c, G2::Append)
+			.<D,G4<A,B,C,D>>Then(d, G3::Append)
+			.Map(g->g.Merge(merger))
+			;
+	}
+
+	static public <O,A,B,C,D,E> IStringCodec<O> Group(
+		G5.Merger<A,B,C,D,E,O> merger,
+		IStringCodec<A> a,
+		IStringCodec<B> b,
+		IStringCodec<C> c,
+		IStringCodec<D> d,
+		IStringCodec<E> e
+	){
+		return a.Then(b, G2::new)
+			.<C,G3<A,B,C>>Then(c, G2::Append)
+			.<D,G4<A,B,C,D>>Then(d, G3::Append)
+			.<E,G5<A,B,C,D,E>>Then(e, G4::Append)
+			.Map(g->g.Merge(merger))
+			;
+	}
+
+}

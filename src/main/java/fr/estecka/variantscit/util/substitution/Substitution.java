@@ -82,7 +82,6 @@ public class Substitution
 			remainder = parsed.remainder();
 		}
 
-	
 		return DataResult.success(new Substitution(result));
 	}
 
