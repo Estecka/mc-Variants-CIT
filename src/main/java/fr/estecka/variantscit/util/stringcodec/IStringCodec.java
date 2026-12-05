@@ -13,7 +13,7 @@ public interface IStringCodec<T>
 		return this.Consume(serial).flatMap(parsed->
 			parsed.remainder().isEmpty() ?
 				DataResult.success(parsed.result()) :
-				DataResult.error(()->"Leftover characters", parsed.result())
+				DataResult.error(()->"Leftover characters: \""+parsed.remainder()+"\"", parsed.result())
 		);
 	}
 
@@ -53,15 +53,20 @@ public interface IStringCodec<T>
 	}
 
 	default public IStringCodec<T> ThenDiscard(IStringCodec<?> nextCodec){
-		return serial -> {
-			return this.Consume(serial).flatMap(parsedA -> {
-				return nextCodec.Consume(parsedA.remainder()).map(parsedB->{
-					return new Parsed<T>(parsedA.result(), parsedB.remainder());
-				});
-			});
-		};
+		return this.Then(nextCodec).Map(G2::a);
 	}
 
+	default public IStringCodec<T> ThenDiscard(String literal) {
+		return this.ThenDiscard(StringCodecs.Literal(literal));
+	}
+
+	static public <T> IStringCodec<T> DiscardThen(IStringCodec<?> prefix, IStringCodec<T> maincodec){
+		return prefix.Then(maincodec).Map(G2::b);
+	}
+
+	static public <T> IStringCodec<T> DiscardThen(String prefix, IStringCodec<T> maincodec){
+		return DiscardThen(StringCodecs.Literal(prefix), maincodec);
+	}
 
 /******************************************************************************/
 /* # Grouping                                                                 */
