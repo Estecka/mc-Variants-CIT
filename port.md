@@ -16,6 +16,8 @@ Initial Release
 - `Text` components are no longer stored in stringified form.
 - `EquippableComponent` takes new field.
 - `HorseArmorFeatureRenderer` was replaced with `SaddleFeatureRenderer`
+### Backward compatible
+- `SelectItemModelProperty` interface now requires a `valueCodec` function
 
 ## 1.21.6
 - `ItemAsset.Property::new` takes an extra argument
