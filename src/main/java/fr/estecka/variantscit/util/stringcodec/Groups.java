@@ -3,7 +3,7 @@ package fr.estecka.variantscit.util.stringcodec;
 import java.util.function.BiFunction;
 import org.apache.commons.lang3.function.TriFunction;
 
-class Groups
+public class Groups
 {
 	public record G2<A,B>(A a, B b)
 	{

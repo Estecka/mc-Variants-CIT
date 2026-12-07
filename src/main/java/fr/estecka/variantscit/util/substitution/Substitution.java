@@ -9,14 +9,21 @@ import net.minecraft.util.ExtraCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import fr.estecka.variantscit.VariantsCitMod;
+import fr.estecka.variantscit.util.stringcodec.IStringCodec;
 import fr.estecka.variantscit.util.stringcodec.Parsed;
+import fr.estecka.variantscit.util.stringcodec.StringCodecs;
 
 
 public class Substitution
 {
 	static public final Codec<Substitution> CODEC = Codec.STRING.comapFlatMap(Substitution::Parse, Substitution::toString);
 	static public final Codec<String> VARNAME_CODEC = ExtraCodecs.NON_EMPTY_STRING.validate(Substitution::ValidateVarname);
-	static public final Pattern VARNAME_REGEX = Pattern.compile("^[a-zA-Z_][a-zA-Z0-9_]*$");
+
+	static public final Pattern VARNAME_REGEX = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
+
+	static public final IStringCodec<String> VARSTART_STRCODEC = StringCodecs.Literal("${");
+	static public final IStringCodec<String> VARNAME_STRCODEC = StringCodecs.Regex(VARNAME_REGEX);
+	static public final IStringCodec<String> VAREND_STRCODEC = StringCodecs.Literal("}");
 
 	private ISubstToken[] tokens;
 

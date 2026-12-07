@@ -1,5 +1,7 @@
 package fr.estecka.variantscit.util.stringcodec;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 import com.mojang.serialization.DataResult;
 import fr.estecka.variantscit.util.stringcodec.Groups.*;
@@ -7,7 +9,26 @@ import fr.estecka.variantscit.util.stringcodec.Groups.*;
 @FunctionalInterface
 public interface IStringCodec<T>
 {
-	DataResult<Parsed<T>> Consume(String serial);
+	DataResult<Parsed<T>> ConsumeUnsafe(String serial);
+
+	default public DataResult<Parsed<T>> Consume(String serial){
+		DataResult<Parsed<T>> result;
+		try {
+			result = this.ConsumeUnsafe(serial);
+		}
+		catch (Exception e){
+			return DataResult.error(e::getMessage);
+		}
+
+		if (serial.length() <= result.getOrThrow().remainder().length()){
+			throw new RuntimeException("StringCodec "+ this.getClass()
+				+ " succeeded without consuming any characters. This is a bug."
+				+ "\n\tSerial: \"" + serial+ "\""
+			);
+		}
+
+		return result;
+	}
 
 	default public DataResult<T> Parse(String serial){
 		return this.Consume(serial).flatMap(parsed->
@@ -66,6 +87,64 @@ public interface IStringCodec<T>
 
 	static public <T> IStringCodec<T> DiscardThen(String prefix, IStringCodec<T> maincodec){
 		return DiscardThen(StringCodecs.Literal(prefix), maincodec);
+	}
+
+	static public <T> IStringCodec<T> Either(IStringCodec<T> mainCodec, IStringCodec<T> alternative){
+		return serial -> {
+			DataResult<Parsed<T>> result1;
+			DataResult<Parsed<T>> result2;
+			DataResult<Parsed<T>> result;
+
+			result = result1 = mainCodec.Consume(serial);
+			if (result.isError()){
+				result = result2 = alternative.Consume(serial);
+				if (result2.isError()){
+					result = DataResult.error(()->"Failed to parse either: "
+						+ "\n\tFirst: " + result1.error().get()
+						+ "\n\tSecond: " + result2.error().get()
+						+ "\n\tSerial: \"" + serial+ "\""
+					);
+				}
+			}
+
+			return result;
+		};
+	}
+
+	default public IStringCodec<List<T>> Repeating(){
+		return Repeating(-1, Integer.MAX_VALUE);
+	}
+	default public IStringCodec<List<T>> Repeating(int min){
+		return Repeating(min, Integer.MAX_VALUE);
+	}
+	default public IStringCodec<List<T>> Repeating(int min, int max){
+		return serial -> {
+			String remainder = serial;
+			List<T> result = new ArrayList<>();
+
+			DataResult<Parsed<T>> lastAttempt = this.Consume(remainder);
+			for ( ; lastAttempt.isSuccess(); lastAttempt=this.Consume(remainder)){
+				result.add(lastAttempt.getOrThrow().result());
+				remainder = lastAttempt.getOrThrow().remainder();
+
+				if (max < result.size()){
+					final String remainderFinal = remainder;
+					return DataResult.error(()->"Too many elements elements,"
+						+ "expected " + min + ", found "+ result.size()
+						+ ": " + remainderFinal
+					);
+				}
+			}
+
+			if (result.size() < min){
+				String err = lastAttempt.error().get().message();
+				return DataResult.error(()-> "Not enough elements, expected "
+					+ min + ", found "+ result.size() + ":\n" + err
+				);
+			}
+
+			return DataResult.success(new Parsed<>(result, remainder));
+		};
 	}
 
 /******************************************************************************/

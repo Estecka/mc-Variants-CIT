@@ -15,6 +15,10 @@ public final class StringCodecs
 		};
 	}
 
+	static public final IStringCodec<Character> Literal(char character){
+		return Literal(String.valueOf(character)).Map(s->s.charAt(0));
+	}
+
 	static public final IStringCodec<String> Regex(String regex){
 		return Regex(Pattern.compile(regex));
 	}

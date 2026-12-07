@@ -1,9 +1,12 @@
 package fr.estecka.variantscit.util.stringcodec;
 
+import java.util.List;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import com.mojang.serialization.DataResult;
 import fr.estecka.variantscit.util.stringcodec.Groups.*;
+
 
 public class StringCodecTest
 {
@@ -156,7 +159,6 @@ public class StringCodecTest
 		FailParse(codecABC2, "abcd");
 		FailConsume(codecABC1, "abdc");
 		FailConsume(codecABC2, "abdc");
-
 	}
 
 	@Test
@@ -190,6 +192,50 @@ public class StringCodecTest
 		FailConsume(codecGroup3, "acbde");
 		FailConsume(codecGroup4, "acbde");
 		FailConsume(codecGroup5, "acbde");
+	}
 
+/******************************************************************************/
+
+	static private List<Character> charlist(String string){
+		return IntStream.range(0, string.length())
+			.mapToObj(i->string.charAt(i))
+			.toList()
+			;
+	}
+
+	@Test
+	public void TestEither(){
+		final IStringCodec<Character> codecAB = IStringCodec.Either(StringCodecs.Literal('a'), StringCodecs.Literal('b'));
+		final IStringCodec<List<Character>> codecABPlus = codecAB.Repeating(1,3);
+
+		TestParse(codecAB, "a", 'a');
+		TestParse(codecAB, "b", 'b');
+		FailParse(codecAB, "aa");
+		FailParse(codecAB, "bb");
+		FailParse(codecAB, "cc");
+		FailParse(codecAB, "");
+
+		TestParse(codecABPlus, "a", charlist("a"));
+		TestParse(codecABPlus, "b", charlist("b"));
+		TestParse(codecABPlus, "aa", charlist("aa"));
+		TestParse(codecABPlus, "ab", charlist("ab"));
+		TestParse(codecABPlus, "aba", charlist("aba"));
+		FailParse(codecABPlus, "abab");
+		FailParse(codecABPlus, "abc");
+		FailParse(codecABPlus, "");
+		TestParse(codecAB.Repeating(), "", charlist(""));
+
+		final IStringCodec<List<Character>> codecAPlus = StringCodecs.Literal('a').Repeating(1,3);
+		final IStringCodec<List<Character>> codecBPlus = StringCodecs.Literal('b').Repeating(1,3);
+		final IStringCodec<List<Character>> codecAPlusBPlus = IStringCodec.Either(codecAPlus, codecBPlus);
+
+		TestParse(codecAPlusBPlus, "a", charlist("a"));
+		TestParse(codecAPlusBPlus, "b", charlist("b"));
+		TestParse(codecAPlusBPlus, "aa", charlist("aa"));
+		TestParse(codecAPlusBPlus, "aa", charlist("aa"));
+		FailParse(codecAPlusBPlus, "ab");
+		FailParse(codecAPlusBPlus, "aaaa");
+		FailParse(codecAPlusBPlus, "abc");
+		FailParse(codecAPlusBPlus, "");
 	}
 }
