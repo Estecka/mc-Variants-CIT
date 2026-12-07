@@ -443,3 +443,4 @@ Since v3.5:
 ## 5.9-indev
 - Added item state properties: `item_property`, `precondition`
 - Added transforms: `parse_int`, `parse_float`, `parse_long`, `parse_double`
+- Templates now support the `${varname:-word}` syntax
