@@ -38,8 +38,8 @@ public class WeakPropertyCache<T>
 	 */
 	private int HashStack(ItemStack stack){
 		int hash = 17;
-		for (var prop : this.properties){
-			hash = hash*31 + prop.GetPropertyHash(stack);
+		for (int i=0; i<properties.length; ++i){
+			hash = hash*31 + properties[i].GetPropertyHash(stack);
 		}
 		return hash;
 	}
