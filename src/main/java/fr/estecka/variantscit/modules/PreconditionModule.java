@@ -4,7 +4,7 @@ import fr.estecka.variantscit.commands.CommandLogger;
 import fr.estecka.variantscit.commands.WalktroughLogger;
 import fr.estecka.variantscit.itemdata.preconditions.IItemPrecondition;
 import fr.estecka.variantscit.itemdata.transforms.impl.LogTransform;
-import fr.estecka.variantscit.modules.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
 import fr.estecka.variantscit.modules.cache.ECachePolicy;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;

@@ -8,7 +8,7 @@ import fr.estecka.variantscit.modules.cache.ECachePolicy;
 import fr.estecka.variantscit.VariantsCitMod;
 import fr.estecka.variantscit.commands.CommandLogger;
 import fr.estecka.variantscit.commands.WalktroughLogger;
-import fr.estecka.variantscit.modules.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 

@@ -3,7 +3,7 @@ package fr.estecka.variantscit.modules.libraries;
 import fr.estecka.variantscit.commands.CommandLogger;
 import fr.estecka.variantscit.commands.WalktroughLogger;
 import fr.estecka.variantscit.modules.IBakedModule;
-import fr.estecka.variantscit.modules.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
 import fr.estecka.variantscit.modules.cache.ECachePolicy;
 import fr.estecka.variantscit.modules.libraries.IDebuggableLibrary.Snitch;
 import net.minecraft.resources.Identifier;

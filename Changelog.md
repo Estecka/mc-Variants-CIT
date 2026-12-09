@@ -273,6 +273,10 @@ Since v3.5:
 - Renaming the `aspect` field to `context`.
 ### 4.3.2
 - Made equippable cache use a weak map.
+### 4.3.3
+- Updated for MC 1.21.7
+### 4.3.4
+- Updated for MC 1.21.8
 ## 4.4
 ### 4.4.0
 - Removed the previously deprecated `aspect` field.
@@ -308,6 +312,8 @@ Since v3.5:
 ### 4.8.1
 - Fixed crash on `enchantment_vector` when set to ignore enchantment levels.
 - Fixed `optionalLevel` defaulting to false instead of true.
+### 4.8.2
+- Updated for MC 1.21.11
 ## 4.9
 - Generated assets are now provided via a built-in virtual resource pack.
 - Added VCIT asset types: `templates` and `assetgen_presets`.
@@ -432,3 +438,9 @@ Since v3.5:
 ### 5.8.1
 - Moved VCIT registries outside of static initialization.
 - Added some unit tests
+### 5.8.2
+- Updated for MC 26.4
+## 5.9
+- Added item state properties: `item_property`, `precondition`
+- Added transforms: `parse_int`, `parse_float`, `parse_long`, `parse_double`
+- Templates now support the `${varname:-word}` syntax
