@@ -5,7 +5,7 @@ import net.minecraft.world.item.ItemStack;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.containers.RawDataContainer;
 import fr.estecka.variantscit.itemdata.extractors.IDataExtractor;
-import fr.estecka.variantscit.modules.cache.ComponentCacheKey;
+import fr.estecka.variantscit.itemdata.cache.ComponentCacheKey;
 
 public abstract class AMonoComponentProperty<I,O>
 implements IDataExtractor

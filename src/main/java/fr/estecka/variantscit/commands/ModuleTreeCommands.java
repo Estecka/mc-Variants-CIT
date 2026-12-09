@@ -13,7 +13,7 @@ import fr.estecka.variantscit.modules.IBakedModule;
 import fr.estecka.variantscit.modules.IModuleWrapper;
 import fr.estecka.variantscit.modules.ModuleList;
 import fr.estecka.variantscit.modules.cache.CacheModule;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import fr.estecka.variantscit.reload.EModuleHook;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
