@@ -5,7 +5,7 @@ import java.util.List;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import fr.estecka.variantscit.util.CodecUtil;
-import fr.estecka.variantscit.modules.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
 import net.minecraft.world.item.ItemStack;
 
 public record ConditionList(

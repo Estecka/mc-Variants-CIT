@@ -1,7 +1,7 @@
 package fr.estecka.variantscit.modules.impl;
 
 import fr.estecka.variantscit.itemdata.extractors.impl.ItemCountProperty;
-import fr.estecka.variantscit.modules.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
 import fr.estecka.variantscit.modules.cache.ECachePolicy;
 import fr.estecka.variantscit.modules.libraries.ILinearCitModule;
 import fr.estecka.variantscit.modules.libraries.ILinearLibrary;
