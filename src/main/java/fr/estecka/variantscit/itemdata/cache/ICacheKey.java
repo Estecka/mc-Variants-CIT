@@ -1,4 +1,4 @@
-package fr.estecka.variantscit.modules.cache;
+package fr.estecka.variantscit.itemdata.cache;
 
 import java.util.Objects;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
@@ -35,7 +35,6 @@ public interface ICacheKey
 	static public interface Cacheable
 	{
 		CacheKeySet GetCacheKeys();
-		ECachePolicy GetCachePolicy();
 	}
 
 	@FunctionalInterface

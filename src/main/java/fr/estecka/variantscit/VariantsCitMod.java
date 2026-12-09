@@ -7,6 +7,8 @@ import fr.estecka.variantscit.util.logging.ConsoleLogger;
 import fr.estecka.variantscit.commands.AssetGenCommands;
 import fr.estecka.variantscit.commands.ModuleTreeCommands;
 import fr.estecka.variantscit.hooks.EquippableCache;
+import fr.estecka.variantscit.itemdata.itemstateproperties.AComponentDataItemstateProperty;
+import fr.estecka.variantscit.itemdata.itemstateproperties.PreconditionItemstateProperty;
 import fr.estecka.variantscit.commands.ModuleCommands;
 
 
@@ -33,6 +35,8 @@ implements ClientModInitializer
 		AssetGenCommands.Register();
 		ModuleTreeCommands.Register();
 		VCitRegistries.RegisterAll();
+		AComponentDataItemstateProperty.Register();
+		PreconditionItemstateProperty.Register();
 	}
 
 	static public void OnResourceReload(ModuleLoader.Result result){
