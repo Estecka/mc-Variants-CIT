@@ -12,7 +12,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import fr.estecka.variantscit.util.CodecUtil;
 import fr.estecka.variantscit.VariantsCitMod;
-import fr.estecka.variantscit.format.Substitution;
+import fr.estecka.variantscit.util.substitution.Substitution;
 
 public class TemplateRepository
 {

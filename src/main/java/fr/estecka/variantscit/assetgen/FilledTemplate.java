@@ -13,7 +13,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fr.estecka.variantscit.util.CodecUtil;
 import fr.estecka.variantscit.VariantsCitMod;
-import fr.estecka.variantscit.format.Substitution;
+import fr.estecka.variantscit.util.substitution.Substitution;
 
 /**
  * Binds some variables to a template. The template is never guaranteed to be
