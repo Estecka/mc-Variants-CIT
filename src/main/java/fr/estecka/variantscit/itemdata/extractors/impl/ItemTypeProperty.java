@@ -3,7 +3,7 @@ package fr.estecka.variantscit.itemdata.extractors.impl;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.containers.RawDataContainer;
 import fr.estecka.variantscit.itemdata.extractors.IDataExtractor;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 

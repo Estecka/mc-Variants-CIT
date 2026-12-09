@@ -3,14 +3,14 @@
 	"id": "variants-cit",
 	"version": "${version}",
 	"name": "Variants CIT",
-	"description": "Streamlined CIT format for large collections of variants.",
+	"description": "Alternative CIT format for large collections of variants.",
 	"authors": [
 		"Estecka"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/variants-cit",
-		"sources": "https://github.com/Estecka/mc-Variants-CIT",
-		"issues":  "https://github.com/Estecka/mc-Variants-CIT/issues"
+		"sources":  "https://github.com/Estecka/mc-Variants-CIT",
+		"issues":   "https://github.com/Estecka/mc-Variants-CIT/issues"
 	},
 	"license": "EUPL-1.2",
 	"icon": "assets/variants-cit/icon.png",
@@ -25,7 +25,7 @@
 	],
 	"accessWidener" : "variants-cit.accesswidener",
 	"depends": {
-		"minecraft": "^26.4-pre.2",
+		"minecraft": "26.4",
 		"fabricloader": ">=0.18.4",
 		"fabric-api": ">=0.119.4",
 		"java": ">=25"

@@ -16,6 +16,8 @@ Initial Release
 - `Text` components are no longer stored in stringified form.
 - `EquippableComponent` takes new field.
 - `HorseArmorFeatureRenderer` was replaced with `SaddleFeatureRenderer`
+### Backward compatible
+- `SelectItemModelProperty` interface now requires a `valueCodec` function
 
 ## 1.21.6
 - `ItemAsset.Property::new` takes an extra argument
@@ -24,6 +26,7 @@ Initial Release
 ## 1.21.9
 - The signature of `BakedModelManager::reload` has changed. The `ResourceManager` passed as argument is now wrapped into another data type.
 - `PackResourceMetadata::new` takes a different set of parameters for the range.
+- `RangeSelectItemModelProperty::get` now takes a `ItemOwner` instead of a `LivingEntity`
 ### Backward compatible:
 - `NbtComponent::getNbt` was removed. use `copyNbt`, or create an accessor.
 
@@ -45,3 +48,4 @@ Initial Release
 - `SharedSuggestionProvider` was renamed to `SuggestionContext`.
 - `ItemArgument` no longer requires a `CommandBuildContext` to construct.
 - `EquipmentLayerRenderer::renderLayers` now returns an int.
+- The `ID_MAPPER` of item-state properties was replaced with a regular `Registry`.

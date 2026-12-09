@@ -440,3 +440,7 @@ Since v3.5:
 - Added some unit tests
 ### 5.8.2
 - Updated for MC 26.4
+## 5.9
+- Added item state properties: `item_property`, `precondition`
+- Added transforms: `parse_int`, `parse_float`, `parse_long`, `parse_double`
+- Templates now support the `${varname:-word}` syntax

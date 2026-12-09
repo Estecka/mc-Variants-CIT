@@ -3,7 +3,7 @@
 		"wings": [
 			{
 				"texture": "${OUTPUT_ID}",
-				"use_player_texture": true
+				"use_player_texture": ${use_player_texture:-true}
 			}
 		]
 	}
