@@ -7,8 +7,8 @@ import fr.estecka.variantscit.VCitRegistries;
 import fr.estecka.variantscit.itemdata.containers.IDataContainer;
 import fr.estecka.variantscit.itemdata.extractors.impl.ItemComponentProperty;
 import fr.estecka.variantscit.itemdata.preconditions.IItemPrecondition;
-import fr.estecka.variantscit.modules.cache.CacheKeySet;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.CacheKeySet;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
 import net.minecraft.world.item.ItemStack;
 
 public interface IDataExtractor

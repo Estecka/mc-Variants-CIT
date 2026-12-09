@@ -7,12 +7,15 @@ import net.minecraft.world.item.ItemStack;
 import fr.estecka.variantscit.VariantsCitMod;
 import fr.estecka.variantscit.commands.CommandLogger;
 import fr.estecka.variantscit.commands.WalktroughLogger;
-import fr.estecka.variantscit.modules.cache.ICacheKey;
+import fr.estecka.variantscit.itemdata.cache.ICacheKey;
+import fr.estecka.variantscit.modules.cache.ECachePolicy;
 
 public interface IBakedModule
 extends ICacheKey.Cacheable
 {
 	Identifier GetModelForItem(ItemStack stack);
+
+	ECachePolicy GetCachePolicy();
 	void Summary(CommandLogger logger);
 
 	// TODO: Make sure non snitch-based implementations don't merely return GetModelForItem

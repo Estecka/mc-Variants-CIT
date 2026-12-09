@@ -11,7 +11,7 @@ import fr.estecka.variantscit.modules.libraries.VariantLibrary;
 import fr.estecka.variantscit.reload.IUnbakedModule;
 import fr.estecka.variantscit.modules.libraries.GenericBakedModule;
 import fr.estecka.variantscit.modules.libraries.IVariantCitModule;
-import fr.estecka.variantscit.format.Substitution;
+import fr.estecka.variantscit.util.substitution.Substitution;
 import fr.estecka.variantscit.itemdata.extractors.IDataExtractor;
 import fr.estecka.variantscit.itemdata.extractors.impl.AxolotlVariantProperty;
 import fr.estecka.variantscit.itemdata.extractors.impl.EntityAgeMapProperty;

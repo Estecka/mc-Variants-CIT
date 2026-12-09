@@ -168,6 +168,12 @@ public final class VCitRegistries
 		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("get_snbt"),            DataConversions::StrictSnbt);
 		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("get_string"),          DataConversions::StrictString);
 
+		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("parse_int"),     ParseNumberTransform.INT);
+		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("parse_integer"), ParseNumberTransform.INT);
+		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("parse_long"),    ParseNumberTransform.LONG);
+		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("parse_float"),   ParseNumberTransform.FLOAT);
+		TRANSFORMS.RegisterUnit(VariantsCitMod.Identifier("parse_double"),  ParseNumberTransform.DOUBLE);
+
 
 		TRANSFORMS.RegisterMap(VariantsCitMod.Identifier("auto_detect_function"), CodecUtil.MapWithAlternatives(
 			RegexTransform.MAPCODEC,
