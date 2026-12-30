@@ -42,6 +42,23 @@ tasks.register("buildFix", Copy) {
 
 build.finalizedBy(buildFix)
 
+loom {
+	runs {
+		client {
+			configName "Client"
+			programArgs "--username"
+			programArgs "Dev"
+			vmArg "-ea"
+			runDir "run/client"
+		}
+		server {
+			configName "Server"
+			vmArg "-ea"
+			runDir "run/server"
+		}
+	}
+}
+
 repositories {
     maven {
         name = 'NeoForged'
