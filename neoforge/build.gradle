@@ -24,6 +24,24 @@ configurations {
     }
 }
 
+tasks.register("buildFix", Copy) {
+	group = "build"
+	description "https://github.com/architectury/architectury-loom/issues/288"
+	dependsOn "build"
+
+	from("../common/bin/main")
+	into("bin/main")
+
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	eachFile {
+		if (it.relativePath.getFile(destinationDir).exists()) {
+			it.exclude()
+		}
+	}
+}
+
+build.finalizedBy(buildFix)
+
 repositories {
     maven {
         name = 'NeoForged'
