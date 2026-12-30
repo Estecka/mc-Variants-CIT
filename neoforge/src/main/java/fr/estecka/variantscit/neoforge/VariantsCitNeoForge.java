@@ -3,7 +3,7 @@ package fr.estecka.variantscit.neoforge;
 import java.nio.file.Path;
 import java.util.Optional;
 import fr.estecka.variantscit.VariantsCitMod;
-import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 
 @Mod(VariantsCitNeoForge.FORGE_MODID)
@@ -23,15 +23,16 @@ extends VariantsCitMod
 
 	@Override
 	public Optional<Path> GetFile(String pathName) {
-		Path path = ModLoadingContext.get()
-			.getActiveContainer()
-			.getModInfo().getOwningFile().getFile()
+		Path path = ModList.get()
+			.getModFileById(FORGE_MODID)
+			.getFile()
 			.findResource(pathName)
 			;
 
-		if (path.toFile().exists())
+		// FIXME: crashes
+		// if (path.toFile().exists())
 			return Optional.of(path);
-		else
-			return Optional.empty();
+		// else
+			// return Optional.empty();
 	}
 }

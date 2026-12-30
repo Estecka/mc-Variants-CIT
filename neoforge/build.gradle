@@ -29,8 +29,8 @@ tasks.register("buildFix", Copy) {
 	description "https://github.com/architectury/architectury-loom/issues/288"
 	dependsOn "build"
 
-	from("../common/bin/main")
-	into("bin/main")
+	from("../common/build/resources")
+	into("build/resources")
 
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	eachFile {
