@@ -2,6 +2,9 @@
 	"required": true,
 	"package": "fr.estecka.variantscit.mixin",
 	"compatibilityLevel": "JAVA_21",
+	"minVersion": "0.8",
+	"client": [
+	],
 	"mixins": [
 		"FeatureRendererMixin$Armor",
 		"FeatureRendererMixin$Cape",
